@@ -98,7 +98,7 @@ export function HeroSection() {
                 "rgba(122, 74, 88, 0.65)";
             }}
           >
-            Discover NFTs
+            Enter the Mansions
           </button>
         </div>
       </div>

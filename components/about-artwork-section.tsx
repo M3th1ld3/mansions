@@ -35,8 +35,8 @@ export function AboutArtworkSection() {
             Sacred geometric patterns weave through each composition, from the
             Flower of Life to Metatron's Cube, symbolizing the mathematical
             harmony underlying celestial movements. The artworks are animated,
-            creating living mandalas that pulse and flow with mystical
-            energy just as the moon itself moves through its endless cycle.
+            creating living mandalas that pulse and flow with cyclical
+            movement just as the moon itself moves through its endless cycle.
             These animations are designed to be meditative, inviting you to
             contemplate the cosmic rhythms and find moments of stillness and
             reflection.

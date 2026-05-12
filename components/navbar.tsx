@@ -131,19 +131,6 @@ export function Navbar() {
             Collection
           </button>
           <button
-            onClick={() => scrollToSection("auctions")}
-            className="transition-colors text-sm font-medium"
-            style={{ color: "#c4a5ab" }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "#e8dde0";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "#c4a5ab";
-            }}
-          >
-            Auctions
-          </button>
-          <button
             onClick={() => scrollToSection("join-team")}
             className="transition-colors text-sm font-medium"
             style={{ color: "#c4a5ab" }}
@@ -273,19 +260,6 @@ export function Navbar() {
               }}
             >
               Collection
-            </button>
-            <button
-              onClick={() => scrollToSection("auctions")}
-              className="transition-colors text-base py-2 text-left font-medium"
-              style={{ color: "#c4a5ab" }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#e8dde0";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "#c4a5ab";
-              }}
-            >
-              Auctions
             </button>
             <button
               onClick={() => scrollToSection("join-team")}

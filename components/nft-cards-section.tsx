@@ -136,7 +136,7 @@ export function NFTCardsSection() {
     const contractAddress = process.env
       .NEXT_PUBLIC_CONTRACT_ADDRESS as Address | undefined;
     const chainIdRaw = process.env.NEXT_PUBLIC_CHAIN_ID;
-    const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL;
+    const rpcUrl = "/api/rpc";
     const chainId = chainIdRaw ? Number(chainIdRaw) : NaN;
     return { contractAddress, chainId, rpcUrl };
   }, []);

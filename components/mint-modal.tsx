@@ -76,7 +76,7 @@ export function MintModal({ isOpen, onClose, nft }: MintModalProps) {
     const contractAddress = process.env
       .NEXT_PUBLIC_CONTRACT_ADDRESS as Address | undefined;
     const chainIdRaw = process.env.NEXT_PUBLIC_CHAIN_ID;
-    const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL;
+    const rpcUrl = "/api/rpc";
 
     const chainId = chainIdRaw ? Number(chainIdRaw) : NaN;
 
@@ -149,14 +149,16 @@ export function MintModal({ isOpen, onClose, nft }: MintModalProps) {
     } catch (switchErr: any) {
       if (switchErr?.code !== 4902) throw switchErr;
 
-      if (!env.rpcUrl) {
-        throw new Error(
-          "Missing NEXT_PUBLIC_RPC_URL (required to add the target network).",
-        );
-      }
       if (!chain) {
         throw new Error(
           `Unsupported chain id ${env.chainId}. Add it to the frontend chain mapping.`,
+        );
+      }
+
+      const publicRpcUrls = chain.rpcUrls.default.http as readonly string[];
+      if (!publicRpcUrls.length) {
+        throw new Error(
+          `No public RPC URL available for chain ${chain.name}.`,
         );
       }
 
@@ -166,7 +168,7 @@ export function MintModal({ isOpen, onClose, nft }: MintModalProps) {
           {
             chainId: chainIdHex,
             chainName: chain.name,
-            rpcUrls: [env.rpcUrl],
+            rpcUrls: [...publicRpcUrls],
             nativeCurrency: {
               name: chain.nativeCurrency.name,
               symbol: chain.nativeCurrency.symbol,
@@ -190,9 +192,6 @@ export function MintModal({ isOpen, onClose, nft }: MintModalProps) {
     }
     if (!Number.isFinite(env.chainId)) {
       throw new Error("Missing/invalid NEXT_PUBLIC_CHAIN_ID.");
-    }
-    if (!rpcUrl) {
-      throw new Error("Missing NEXT_PUBLIC_RPC_URL.");
     }
     if (!chain) throw new Error(`Unsupported chain id ${env.chainId}.`);
     if (typeof window === "undefined" || !window.ethereum) {

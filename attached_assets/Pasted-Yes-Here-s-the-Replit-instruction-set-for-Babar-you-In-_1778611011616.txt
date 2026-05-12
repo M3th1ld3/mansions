@@ -1,0 +1,116 @@
+Yes. Here’s the Replit instruction set for Babar / you.
+
+In Replit: edit checklist
+
+1. Open the project
+
+Open the Mansions site Replit → use Search for these exact phrases.
+
+2. Replace copy
+
+Find:
+
+“Discover NFTs”
+Replace with:
+“Enter the Mansions”
+
+Find any remaining:
+
+“Auctions”
+Remove the whole section/nav item.
+
+Find:
+
+“mystical energy”
+Replace with:
+“symbolic resonance”
+or
+“cyclical movement”
+
+Find any phrases like:
+
+“historically accurate”
+“true positions”
+“authentic constellation coordinates”
+
+Replace with safer wording:
+
+artistically interpreted from historical lunar mansion systems
+
+and/or:
+
+astronomically referenced coordinates
+
+3. Add artist credibility block
+
+Add this near the About section or before the mint grid:
+
+About the Artist
+M3th1ld3 is a Washington, DC–based digital artist exploring symbolic systems, temporality, and contemporary ritual through digital and AI-assisted art. Her work bridges art history, technology, myth, and lived experience, creating temporal artifacts for navigating pattern, memory, and change.
+
+Learn more: https://m3th1ld3.art/
+
+Optional stronger version:
+
+M3th1ld3 is represented by Awita New York and has exhibited digital work in New York and beyond.
+
+Use that only if you want the site to lean more art-world credible.
+
+4. RPC key safety
+
+The mainnet RPC should not be hard-coded visibly if the repo is public.
+
+In Replit:
+
+* Open Tools → Secrets
+* Add a secret like:
+
+VITE_ETHEREUM_RPC_URL
+
+Value: your Alchemy Ethereum mainnet RPC URL
+
+Then in the code, Babar should reference it as:
+
+import.meta.env.VITE_ETHEREUM_RPC_URL
+
+If it is not a Vite app, he’ll know the framework equivalent.
+
+Replit docs specifically recommend Secrets for API keys/tokens and warn against hard-coding them in code; static deployments may need special handling, so Babar should confirm how he’s injecting the RPC into the deployed frontend.  ￼
+
+5. Test locally
+
+In Replit:
+
+* Click Run
+* Open Preview
+* Check:
+    * hero headline
+    * no Auctions
+    * no Reveal language
+    * artist block visible
+    * wallet connect still works
+    * mint button still loads
+
+6. Redeploy / publish
+
+After edits:
+
+* Open Publishing / Deployments
+* Republish the app
+* Confirm the custom domain is still pointed correctly
+
+Replit’s docs say static deployments serve the configured public directory and must be republished after deployment config updates.  ￼
+
+Message to Babar
+
+Please make these Replit edits before I do my final review:
+
+1. Replace “Discover NFTs” with “Enter the Mansions.”
+2. Remove any Auctions section/nav item entirely.
+3. Remove any remaining Reveal language.
+4. Soften “historically accurate / true positions / authentic coordinates” to “artistically interpreted from historical lunar mansion systems” or “astronomically referenced coordinates.”
+5. Replace “mystical energy” with “symbolic resonance” or “cyclical movement.”
+6. Add a short About the Artist block with link to https://m3th1ld3.art/.
+7. Please make sure the Ethereum mainnet RPC is stored safely as an environment variable/secret, not hard-coded in a public file if avoidable.
+
+Once updated, please republish and send me the link for final review.

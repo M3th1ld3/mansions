@@ -3,8 +3,7 @@ import { HeroSection } from "@/components/hero-section";
 import { AboutArtworkSection } from "@/components/about-artwork-section";
 import { NFTCardsSection } from "@/components/nft-cards-section";
 import { HowItWorksSection } from "@/components/how-it-works-section";
-
-import { LiveAuctionSection } from "@/components/live-auction-section";
+import { AboutArtistSection } from "@/components/about-artist-section";
 import { PopularCollectionSection } from "@/components/popular-collection-section";
 import { JoinTeamSection } from "@/components/join-team-section";
 import { Footer } from "@/components/footer";
@@ -27,11 +26,13 @@ export default function Home() {
         <section id="about">
           <AboutArtworkSection />
         </section>
+        <section id="about-artist">
+          <AboutArtistSection />
+        </section>
         <NFTCardsSection />
         <section id="how-it-works">
           <HowItWorksSection />
         </section>
-        <LiveAuctionSection />
         <section id="collections">
           <PopularCollectionSection />
         </section>
