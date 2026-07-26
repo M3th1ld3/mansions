@@ -12,6 +12,7 @@ const _cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mansions.replit.app"),
   title: "Mansions of the Moon",
   description: "A 28-piece generative art collection exploring the lunar mansions (Manazil al-Qamar) as an astrological system, by M3th1ld3.",
   icons: {

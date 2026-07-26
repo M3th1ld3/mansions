@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { nftCards } from "@/data/nfts";
 import type { NFTCard } from "@/data/nfts";
 import { MintModal } from "./mint-modal";
@@ -115,9 +116,13 @@ function NFTCardComponent({
           <p className="text-[#e8dde0] font-black text-xl font-cormorant leading-none">
             {mintPriceLabel}
           </p>
-          <p className="text-[#9a8588]/60 text-[10px] mt-1 font-bold tracking-tight">
-            Per NFT
-          </p>
+          <Link
+            href={`/mansions/${card.id}`}
+            onClick={(e) => e.stopPropagation()}
+            className="text-[#b8707e] hover:text-[#e8dde0] text-[10px] mt-1 inline-block font-bold tracking-widest uppercase underline decoration-[#4a3540] underline-offset-4 transition-colors"
+          >
+            View Details
+          </Link>
         </div>
         <button className="bg-gradient-to-r from-[#4a3540] to-[#2a2123] hover:from-[#6b4555] hover:to-[#3b2b30] text-[#e8dde0] text-[10px] font-black px-5 py-2.5 rounded-2xl uppercase tracking-[0.15em] transition-all border border-[#7a4a58]/50 shadow-[0_5px_15px_rgba(122,74,88,0.3)] group-hover:shadow-[0_8px_20px_rgba(122,74,88,0.4)] group-hover:-translate-y-0.5 active:translate-y-0">
           Mint

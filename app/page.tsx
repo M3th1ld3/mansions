@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 import { HeroSection } from "@/components/hero-section";
 import { AboutArtworkSection } from "@/components/about-artwork-section";
 import { NFTCardsSection } from "@/components/nft-cards-section";

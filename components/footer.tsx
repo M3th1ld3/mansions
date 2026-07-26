@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EmailSignup } from "./email-signup";
 const companyLinks = [
   { label: "Home", href: "/" },
   { label: "How to Mint", href: "#how-to-mint" },
@@ -40,7 +41,12 @@ export function Footer() {
               </span>
             </Link>
 
-
+            <div className="mt-2">
+              <h3 className="text-[#e8dde0] font-black text-sm tracking-[0.2em] mb-4 font-cormorant uppercase">
+                Follow the Cycle
+              </h3>
+              <EmailSignup source="footer" />
+            </div>
           </div>
 
           {/* Company Links */}

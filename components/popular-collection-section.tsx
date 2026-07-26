@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { nftCards, type NFTCard } from "@/data/nfts";
 import { MintModal } from "./mint-modal";
@@ -70,9 +71,13 @@ function CollectionCard({
               <p className="text-[#e8dde0] font-black text-xl md:text-2xl font-cormorant leading-none">
                 {mintPriceLabel}
               </p>
-              <p className="text-[#9a8588]/60 text-[10px] mt-1 font-bold tracking-tight">
-                Per NFT
-              </p>
+              <Link
+                href={`/mansions/${card.id}`}
+                onClick={(e) => e.stopPropagation()}
+                className="text-[#b8707e] hover:text-[#e8dde0] text-[10px] mt-1 inline-block font-bold tracking-widest uppercase underline decoration-[#4a3540] underline-offset-4 transition-colors"
+              >
+                View Details
+              </Link>
             </div>
 
             {/* Buy Action */}

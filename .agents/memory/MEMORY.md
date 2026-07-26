@@ -1,0 +1,1 @@
+- [Site conventions](site-conventions.md) — prod URL/metadataBase, per-page canonicals only, newsletter table + rate-limited subscribe API, RPC proxy, nfts.ts id-vs-name offset.
