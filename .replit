@@ -42,3 +42,7 @@ build = ["npm", "run", "build"]
 
 [userenv.shared]
 NEXT_PUBLIC_GA_ID = "G-YN0LMGSBK1"
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 180000
