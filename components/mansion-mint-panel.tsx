@@ -56,7 +56,7 @@ export function MansionMintPanel({ card }: { card: NFTCard }) {
 
   const handleMint = () => {
     if (!checkAgreement()) return;
-    sendGAEvent("event", "mint_click", { mansion_id: card.id });
+    sendGAEvent("event", "mint_click", { mansion_id: card.id, mansion_name: card.name });
     setMinting(true);
   };
 

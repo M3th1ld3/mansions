@@ -187,7 +187,7 @@ export function PopularCollectionSection() {
 
   const handleCardClick = (card: NFTCard) => {
     if (!checkAgreement()) return;
-    sendGAEvent("event", "mint_click", { mansion_id: card.id });
+    sendGAEvent("event", "mint_click", { mansion_id: card.id, mansion_name: card.name });
     setMintingNft(card);
   };
 

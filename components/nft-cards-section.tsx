@@ -185,7 +185,7 @@ export function NFTCardsSection() {
 
   const handleMintAttempt = (card: NFTCard) => {
     if (!checkAgreement()) return false;
-    sendGAEvent("event", "mint_click", { mansion_id: card.id });
+    sendGAEvent("event", "mint_click", { mansion_id: card.id, mansion_name: card.name });
     setMintingNft(card);
     return true;
   };

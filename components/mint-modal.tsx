@@ -267,7 +267,7 @@ export function MintModal({ isOpen, onClose, nft }: MintModalProps) {
         setStatus("pending_signature");
         await doMint();
         setStatus("success");
-        sendGAEvent("event", "mint_success", { mansion_id: nft.id });
+        sendGAEvent("event", "mint_success", { mansion_id: nft.id, mansion_name: nft.name });
       } catch (err: any) {
         const message =
           err?.shortMessage ??
