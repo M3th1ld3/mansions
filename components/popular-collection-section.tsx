@@ -13,6 +13,7 @@ import {
   type Address,
 } from "viem";
 import { mainnet, sepolia } from "viem/chains";
+import { sendGAEvent } from "@next/third-parties/google";
 function CollectionCard({
   card,
   onClick,
@@ -186,6 +187,7 @@ export function PopularCollectionSection() {
 
   const handleCardClick = (card: NFTCard) => {
     if (!checkAgreement()) return;
+    sendGAEvent("event", "mint_click", { mansion_id: card.id });
     setMintingNft(card);
   };
 

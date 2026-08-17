@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ExternalLink, Share2, Sparkles } from "lucide-react";
+import { sendGAEvent } from "@next/third-parties/google";
 import {
   Dialog,
   DialogContent,
@@ -246,7 +247,10 @@ export function MintModal({ isOpen, onClose, nft }: MintModalProps) {
     setPricePaidWei(value);
     setStatus("pending");
 
-    await publicClient.waitForTransactionReceipt({ hash });
+    const receipt = await publicClient.waitForTransactionReceipt({ hash });
+    if (receipt.status !== "success") {
+      throw new Error("Transaction was reverted on-chain.");
+    }
   };
 
   useEffect(() => {
@@ -263,6 +267,7 @@ export function MintModal({ isOpen, onClose, nft }: MintModalProps) {
         setStatus("pending_signature");
         await doMint();
         setStatus("success");
+        sendGAEvent("event", "mint_success", { mansion_id: nft.id });
       } catch (err: any) {
         const message =
           err?.shortMessage ??

@@ -14,6 +14,7 @@ import {
   type Address,
 } from "viem";
 import { mainnet, sepolia } from "viem/chains";
+import { sendGAEvent } from "@next/third-parties/google";
 
 // Extended props for UI
 interface NFTCardUI extends NFTCard {
@@ -184,6 +185,7 @@ export function NFTCardsSection() {
 
   const handleMintAttempt = (card: NFTCard) => {
     if (!checkAgreement()) return false;
+    sendGAEvent("event", "mint_click", { mansion_id: card.id });
     setMintingNft(card);
     return true;
   };

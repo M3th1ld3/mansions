@@ -6,6 +6,7 @@ import { MintModal } from "./mint-modal";
 import { useTerms } from "@/context/terms-context";
 import { createPublicClient, formatEther, http, type Address } from "viem";
 import { mainnet, sepolia } from "viem/chains";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export function MansionMintPanel({ card }: { card: NFTCard }) {
   const { checkAgreement } = useTerms();
@@ -55,6 +56,7 @@ export function MansionMintPanel({ card }: { card: NFTCard }) {
 
   const handleMint = () => {
     if (!checkAgreement()) return;
+    sendGAEvent("event", "mint_click", { mansion_id: card.id });
     setMinting(true);
   };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export function EmailSignup({
   source = "site",
@@ -33,6 +34,7 @@ export function EmailSignup({
         setMessage(data.error ?? "Something went wrong. Please try again.");
         return;
       }
+      sendGAEvent("event", "newsletter_signup", { source });
       setStatus("done");
     } catch {
       setStatus("error");
