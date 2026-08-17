@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { WalletProvider } from "@/context/wallet-context";
 import { TermsProvider } from "@/context/terms-context";
 import "./globals.css";
@@ -37,6 +38,9 @@ export default function RootLayout({
             <Analytics />
           </TermsProvider>
         </WalletProvider>
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
       </body>
     </html>
   );
