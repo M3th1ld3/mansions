@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { WalletProvider } from "@/context/wallet-context";
 import { TermsProvider } from "@/context/terms-context";
+import { PostHogProvider } from "@/components/posthog-provider";
 import "./globals.css";
 const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const _cormorant = Cormorant_Garamond({
@@ -32,6 +33,10 @@ export default function RootLayout({
       <body
         className={`${_inter.variable} ${_cormorant.variable} font-sans antialiased`}
       >
+        <PostHogProvider
+          apiKey={process.env.VITE_POSTHOG_KEY}
+          apiHost={process.env.VITE_POSTHOG_HOST}
+        />
         <WalletProvider>
           <TermsProvider>
             {children}
