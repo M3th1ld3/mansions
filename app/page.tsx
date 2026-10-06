@@ -3,6 +3,30 @@ import { Navbar } from "@/components/navbar";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Mansions of the Moon",
+    title: "Mansions of the Moon",
+    description:
+      "A 28-piece generative art collection exploring the lunar mansions (Manazil al-Qamar) as an astrological system, by M3th1ld3.",
+    images: [
+      {
+        url: "/logo.jpg",
+        width: 1024,
+        height: 1024,
+        type: "image/jpeg",
+        alt: "Mansions of the Moon — luminous geometric artwork against a star-filled sky",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mansions of the Moon",
+    description:
+      "A 28-piece generative art collection exploring the lunar mansions, by M3th1ld3.",
+    images: ["/logo.jpg"],
+  },
 };
 import { HeroSection } from "@/components/hero-section";
 import { AboutArtworkSection } from "@/components/about-artwork-section";

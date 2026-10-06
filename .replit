@@ -1,4 +1,4 @@
-modules = ["web", "postgresql-16", "nodejs-22"]
+modules = ["web", "postgresql-16", "nodejs-22", "python-base-3.13"]
 [agent]
 expertMode = true
 
@@ -32,6 +32,10 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 8239
+externalPort = 3000
 
 [deployment]
 deploymentTarget = "autoscale"
