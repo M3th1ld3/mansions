@@ -1,2 +1,3 @@
 - [Site conventions](site-conventions.md) — prod URL/metadataBase, per-page canonicals only, newsletter table + rate-limited subscribe API, RPC proxy, nfts.ts id-vs-name offset.
 - [Public crawler checks](public-crawler-checks.md) — HTTP 200 can be a private-app sign-in page; verify visibility before diagnosing missing sharing tags or analytics.
+- [Next.js development origins](next-development-origins.md) — framework upgrades can reject bare wildcards; check preview live reload and allow actual development hosts.
